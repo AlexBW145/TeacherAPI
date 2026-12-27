@@ -348,7 +348,7 @@ namespace TeacherAPI
         {
             get
             {
-                if (musMidi != null)
+                if (!string.IsNullOrWhiteSpace(musMidi))
                     return musMidi;
                 else if (musSoundObj != null)
                     return musSoundObj;

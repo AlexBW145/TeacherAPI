@@ -3,9 +3,11 @@
 	<PropertyGroup>
 		<TargetFramework>net472</TargetFramework>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<LangVersion>latest</LangVersion>
 
-		<!-- Path to your baldi plugins, change it if you dare -->
-		<PluginGamePath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\</PluginGamePath>
+		<!-- Path to your baldi root, change it if you dare -->
+		<GamePath Condition=" '$(OS)' == 'Windows_NT' " >D:\SteamLibrary\steamapps\common\Baldi's Basics Plus/</GamePath>
+		<GamePath Condition=" '$(OS)' == 'Unix' "  >/home/deck/.local/share/Steam/steamapps/common/Baldi's Basics Plus/</GamePath>
 
 		<!-- Path to the dll references -->
 		<LibPath>..\Dependencies\</LibPath>
@@ -21,15 +23,29 @@
 	<!-- Post-build event for Debug configuration -->
 	<Target Name="PostBuildEventDebug" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug'">
 		<Message Text="Debug post-build event running..." Importance="high" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).pdb&quot;" />
+		<ItemGroup><AssetsFolder Include="$(ProjectDir)alexbw145.baldiplus.teacherextension.foxo\**\*.*"/></ItemGroup>
+		<Copy  
+			SourceFiles="$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb;"  
+			DestinationFolder="$(GamePath)BepInEx\plugins\TeacherAPI"  
+			SkipUnchangedFiles="true" />  
+		<Copy  
+			SourceFiles="@(AssetsFolder)"  
+			DestinationFolder="$(GamePath)BALDI_Data\StreamingAssets\Modded\alexbw145.baldiplus.teacherextension.foxo\%(RecursiveDir)"
+			SkipUnchangedFiles="true" />
 	</Target>
 
 	<!-- Post-build event for Release configuration -->
 	<Target Name="PostBuildEventRelease" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Release'">
 		<Message Text="Release post-build event running..." Importance="high" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).pdb&quot;" />
+		<ItemGroup><AssetsFolder Include="$(ProjectDir)alexbw145.baldiplus.teacherextension.foxo\**\*.*"/></ItemGroup>
+		<Copy  
+			SourceFiles="$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb;"  
+			DestinationFolder="$(GamePath)BepInEx\plugins\TeacherAPI"  
+			SkipUnchangedFiles="true" />  
+		<Copy  
+			SourceFiles="@(AssetsFolder)"  
+			DestinationFolder="$(GamePath)BALDI_Data\StreamingAssets\Modded\alexbw145.baldiplus.teacherextension.foxo\%(RecursiveDir)"
+			SkipUnchangedFiles="true" />
 	</Target>
 
 	<!-- Bepinex-->
@@ -48,22 +64,22 @@
 		  <HintPath>$(LibPath)Arcade.dll</HintPath>
 		</Reference>
 		<Reference Include="Assembly-CSharp">
-		  <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
+		  <HintPath>$(GamePath)BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
 		</Reference>
 		<Reference Include="DaytimeSeasonCycle">
-		  <HintPath>C:\Users\alex1\source\repos\Baldi Basics Plus - Daynight Season Cycle\bin\Release\netstandard2.0\DaytimeSeasonCycle.dll</HintPath>
+		  <HintPath>$(LibPath)DaytimeSeasonCycle.dll</HintPath>
 		</Reference>
 		<Reference Include="MTM101BaldAPI">
-		  <HintPath>$(PluginGamePath)\MTM101BaldAPI.dll</HintPath>
+		  <HintPath>$(GamePath)BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
 		</Reference>
 		<Reference Include="Unity.TextMeshPro">
 			<HintPath>$(LibPath)Unity.TextMeshPro.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.UI">
-		  <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\UnityEngine.UI.dll</HintPath>
+		  <HintPath>$(GamePath)BALDI_Data\Managed\UnityEngine.UI.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.VideoModule">
-		  <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\UnityEngine.VideoModule.dll</HintPath>
+		  <HintPath>$(GamePath)BALDI_Data\Managed\UnityEngine.VideoModule.dll</HintPath>
 		</Reference>
 	</ItemGroup>
 

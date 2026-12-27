@@ -8,6 +8,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <RootNamespace>TeacherExtension.Viktor</RootNamespace>
+    <GamePath Condition=" '$(OS)' == 'Windows_NT' " >D:\SteamLibrary\steamapps\common\Baldi's Basics Plus/</GamePath>
+		<GamePath Condition=" '$(OS)' == 'Unix' "  >/home/deck/.local/share/Steam/steamapps/common/Baldi's Basics Plus/</GamePath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -26,18 +28,25 @@
   
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(GamePath)BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="MTM101BaldAPI">
-      <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
+      <HintPath>$(GamePath)BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>..\..\..\..\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(GamePath)BALDI_Data\Managed\UnityEngine.UI.dll</HintPath>
     </Reference>
   </ItemGroup>
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="echo F|xcopy /Y &quot;$(ProjectDir)bin\$(Configuration)\netstandard2.0\$(AssemblyName).dll&quot; &quot;D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\$(SolutionName)\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(ProjectDir)bin\$(Configuration)\netstandard2.0\$(AssemblyName).pdb&quot; &quot;D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\$(SolutionName)\$(AssemblyName).pdb&quot;" />
+    <ItemGroup><AssetsFolder Include="$(ProjectDir)alexbw145.baldiplus.teacherextension.viktor\**\*.*"/></ItemGroup>
+    <Copy  
+      SourceFiles="$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb;"  
+      DestinationFolder="$(GamePath)BepInEx\plugins\TeacherAPI"  
+      SkipUnchangedFiles="true" />  
+    <Copy  
+      SourceFiles="@(AssetsFolder)"  
+      DestinationFolder="$(GamePath)BALDI_Data\StreamingAssets\Modded\alexbw145.baldiplus.teacherextension.viktor\%(RecursiveDir)"
+      SkipUnchangedFiles="true" />
 	</Target>
 </Project>

@@ -9,11 +9,11 @@ using System.Linq;
 using TeacherAPI;
 using UnityEngine;
 
-namespace NullTeacher
+namespace TeacherExtension.NullTeacher
 {
-    [BepInPlugin("alexbw145.baldiplus.teacherextension.null", "Null Teacher for MoreTeachers", "1.0.5.4")]
+    [BepInPlugin("alexbw145.baldiplus.teacherextension.null", "Null Teacher for MoreTeachers", "1.0.5.5")]
     [BepInDependency("mtm101.rulerp.bbplus.baldidevapi", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInDependency("alexbw145.baldiplus.teacherapi", "0.3.0")]
+    [BepInDependency("alexbw145.baldiplus.teacherapi", "0.3.2")]
     public class NullTeacherPlugin : BaseUnityPlugin
     {
         public static NullTeacherPlugin Instance { get; private set; }
@@ -52,6 +52,7 @@ namespace NullTeacher
             teacher.meBalloons = RandomEventMetaStorage.Instance.Get(RandomEventType.Party).value.ReflectionGetVariable("balloon") as Balloon[];
             teacher.disableNpcs = true;
             teacher.ambientMan = Instantiate(Resources.FindObjectsOfTypeAll<CoreGameManager>().Last(x => x.GetInstanceID() >= 0).musicMan, teacher.transform);
+            teacher.ReplacementMusic = "mute";
 
             TeacherPlugin.RegisterTeacher(teacher);
             NullTeacher = teacher;

@@ -4,8 +4,9 @@
 		<TargetFramework>netstandard2.0</TargetFramework>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-		<!-- Path to your baldi plugins, change it if you dare -->
-		<PluginGamePath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\</PluginGamePath>
+		<!-- Path to your baldi root, change it if you dare -->
+		<GamePath Condition=" '$(OS)' == 'Windows_NT' " >D:\SteamLibrary\steamapps\common\Baldi's Basics Plus/</GamePath>
+		<GamePath Condition=" '$(OS)' == 'Unix' "  >/home/deck/.local/share/Steam/steamapps/common/Baldi's Basics Plus/</GamePath>
 
 		<!-- Path to the dll references -->
 		<LibPath>..\Dependencies\</LibPath>
@@ -18,18 +19,18 @@
 		</RestoreAdditionalProjectSources>
 	</PropertyGroup>
 
-	<!-- Post-build event for Debug configuration -->
-	<Target Name="PostBuildEventDebug" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug'">
-		<Message Text="Debug post-build event running..." Importance="high" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).pdb&quot;" />
-	</Target>
 
-	<!-- Post-build event for Release configuration -->
-	<Target Name="PostBuildEventRelease" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Release'">
-		<Message Text="Release post-build event running..." Importance="high" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb&quot; &quot;$(PluginGamePath)\TeacherAPI\$(AssemblyName).pdb&quot;" />
+	<Target Name="PostBuildEventDebug" AfterTargets="PostBuildEvent">
+		<Message Text="Debug post-build event running..." Importance="high" />
+		<ItemGroup><AssetsFolder Include="$(ProjectDir)alexbw145.baldiplus.teacherextension.null\**\*.*"/></ItemGroup>
+		<Copy  
+			SourceFiles="$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb;"  
+			DestinationFolder="$(GamePath)BepInEx\plugins\TeacherAPI"  
+			SkipUnchangedFiles="true" />  
+		<Copy  
+			SourceFiles="@(AssetsFolder)"  
+			DestinationFolder="$(GamePath)BALDI_Data\StreamingAssets\Modded\alexbw145.baldiplus.teacherextension.null\%(RecursiveDir)"
+			SkipUnchangedFiles="true" />
 	</Target>
 
 	<!-- Bepinex-->
@@ -44,11 +45,11 @@
 	<ItemGroup>
 
 		<Reference Include="Assembly-CSharp">
-		  <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
+		  <HintPath>$(GamePath)BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
 		</Reference>
 
 		<Reference Include="MTM101BaldAPI">
-		  <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
+		  <HintPath>$(GamePath)BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
 		</Reference>
 
 		<ProjectReference Include="..\TeacherAPI\TeacherAPI.csproj" />

@@ -1,6 +1,6 @@
 ﻿using BepInEx.Configuration;
 
-namespace NullTeacher
+namespace TeacherExtension.NullTeacher
 {
     public class NullConfiguration
     {

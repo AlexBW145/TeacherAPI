@@ -14,12 +14,12 @@ namespace TeacherExtension.Viktor
 {
     [BepInPlugin(PLUGIN_GUID, PLUGIN_NAME, PLUGIN_VERSION)]
     [BepInDependency("mtm101.rulerp.bbplus.baldidevapi", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInDependency("alexbw145.baldiplus.teacherapi", "0.3.0")]
+    [BepInDependency("alexbw145.baldiplus.teacherapi", "0.3.2")]
     public class ViktorPlugin : BaseUnityPlugin
     {
         private const string PLUGIN_GUID = "alexbw145.baldiplus.teacherextension.viktor";
         private const string PLUGIN_NAME = "Viktor Strobovski TeacherAPI Port (Continued)";
-        private const string PLUGIN_VERSION = "1.0.2.1";
+        private const string PLUGIN_VERSION = "1.0.2.2";
         public static ViktorPlugin Instance { get; private set; }
         internal static readonly AssetManager viktorAssets = new AssetManager();
         internal Viktor viktor;
@@ -198,6 +198,7 @@ namespace TeacherExtension.Viktor
                 .SetForcedSubtitleColor(ViktorSubtitleColor)
                 .SetMetaTags(["teacher", "faculty"])
                 .Build();
+            viktor.ReplacementMusic = viktorAssets.Get<SoundObject>("Music/MathLevel");
             viktor.audMan = viktor.GetComponent<AudioManager>();
             viktor.Navigator.accel = 0f;
             viktor.spriteRenderer[0].sprite = viktorAssets.Get<Sprite>("ViktorSubsitute");

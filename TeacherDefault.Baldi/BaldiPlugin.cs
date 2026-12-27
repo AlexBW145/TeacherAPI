@@ -64,12 +64,12 @@ public class BaldiPlugin : BaseUnityPlugin
             .SetEnum(Character.Baldi)
             .AddLooker()
             .AddTrigger()
+            .SetAudioTimescaleType(TimeScaleType.Npc)
             .AddSpawnableRoomCategories(RoomCategory.Null)
             .SetWanderEnterRooms()
             .SetPoster(theBald.Poster)
             .SetMinMaxAudioDistance(10f, 300f)
             .SetForcedSubtitleColor((Color)theBald.gameObject.GetComponent<AudioManager>().ReflectionGetVariable("subtitleColor"))
-            .SetMetaTags(["teacher", "faculty"])
             .Build();
         TeacherPlugin.RegisterTeacher(baldi);
         baldi.Navigator.maxSpeed = 0f;
@@ -113,9 +113,9 @@ public class BaldiPlugin : BaseUnityPlugin
         baldi.animatorForIntro.useScaledTime = true;
         baldi.animatorForIntro.timeScale = TimeScaleType.Npc;
         baldi.animatorForIntro.AddAnimation("Wavee", new SpriteAnimation(manual.ToArray(), 1.683f));
-        baldi.count = Resources.FindObjectsOfTypeAll<Sprite>().Last(spr => spr.name == "BAL_Countdown_Sheet_1");
-        baldi.countpeek = Resources.FindObjectsOfTypeAll<Sprite>().Last(spr => spr.name == "BAL_Countdown_Sheet_2");
-        baldi.countidle = Resources.FindObjectsOfTypeAll<Sprite>().Last(spr => spr.name == "BAL_Countdown_Sheet_0");
+        baldi.count = AssetFinder.FindOfTypeWithName<Sprite>("BAL_Countdown_Sheet_1", true);
+        baldi.countpeek = AssetFinder.FindOfTypeWithName<Sprite>("BAL_Countdown_Sheet_2", true);
+        baldi.countidle = AssetFinder.FindOfTypeWithName<Sprite>("BAL_Countdown_Sheet_0", true);
         baldi.introSpr = manual[0];
 
         GeneratorManagement.Register(this, GenerationModType.Addend, (title, num, scene) =>

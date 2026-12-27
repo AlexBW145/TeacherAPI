@@ -3,7 +3,7 @@ using MTM101BaldAPI.AssetTools;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace NullTeacher
+namespace TeacherExtension.NullTeacher
 {
     // AssetManager could be used, but not too sure of its efficiency for this use case.
     public static class NullAssets

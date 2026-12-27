@@ -1,6 +1,6 @@
 ﻿using HarmonyLib;
 
-namespace NullTeacher.Patches
+namespace TeacherExtension.NullTeacher.Patches
 {
     [HarmonyPatch(typeof(ItemManager), nameof(ItemManager.RemoveItem))]
     internal static class ExcitingRemoveItemPatch

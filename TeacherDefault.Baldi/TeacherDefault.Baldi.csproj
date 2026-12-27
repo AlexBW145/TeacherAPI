@@ -9,8 +9,9 @@
     <LangVersion>latest</LangVersion>
 
 	  <!-- Path to baldi plugins -->
-	  <PluginGamePath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\</PluginGamePath>
 	  <RootNamespace>TeacherExtension.Baldimore</RootNamespace>
+    <GamePath Condition=" '$(OS)' == 'Windows_NT' " >D:\SteamLibrary\steamapps\common\Baldi's Basics Plus/</GamePath>
+		<GamePath Condition=" '$(OS)' == 'Unix' "  >/home/deck/.local/share/Steam/steamapps/common/Baldi's Basics Plus/</GamePath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -33,20 +34,22 @@
   
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(GamePath)BALDI_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="BaldiTVAnnouncer" Publicize="true">
       <HintPath>..\Dependencies\BaldiTVAnnouncer.dll</HintPath>
     </Reference>
     <Reference Include="MTM101BaldAPI">
-      <HintPath>D:\SteamLibrary\steamapps\common\Baldi's Basics Plus\BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
+      <HintPath>$(GamePath)BepInEx\plugins\MTM101BaldAPI.dll</HintPath>
     </Reference>
   </ItemGroup>
 
 	<!-- IMPORTANT 
 	/// YOU CAN CHANGE THE EXPORT DIRECTORY AT ANY TIME IF YOU INSTALLED BBP ON A HARD DRIVE!! -->
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="echo F|xcopy /Y &quot;$(ProjectDir)bin\$(Configuration)\netstandard2.0\$(AssemblyName).dll&quot; &quot;$(PluginGamePath)\$(SolutionName)\$(AssemblyName).dll&quot;" />
-		<Exec Command="echo F|xcopy /Y &quot;$(ProjectDir)bin\$(Configuration)\netstandard2.0\$(AssemblyName).pdb&quot; &quot;$(PluginGamePath)\$(SolutionName)\$(AssemblyName).pdb&quot;" />
+    <Copy  
+      SourceFiles="$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).dll;$(MSBuildProjectDirectory)\$(OutDir)$(AssemblyName).pdb;"  
+      DestinationFolder="$(GamePath)BepInEx\plugins\TeacherAPI"  
+      SkipUnchangedFiles="true" /> 
 	</Target>
 </Project>

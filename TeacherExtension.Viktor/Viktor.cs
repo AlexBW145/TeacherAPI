@@ -198,7 +198,6 @@ namespace TeacherExtension.Viktor
         {
             base.Enter();
             viktor.spriteRenderer[0].sprite = ViktorPlugin.viktorAssets.Get<Sprite>("ViktorSubsitute");
-            viktor.ReplacementMusic = ViktorPlugin.viktorAssets.Get<SoundObject>("Music/MathLevel");
             viktor.AudMan.PlaySingle(!veryHappy ? ViktorPlugin.viktorAssets.Get<SoundObject>("Viktor/Intro") : ViktorPlugin.viktorAssets.Get<SoundObject>("Viktor/Praise"));
         }
 

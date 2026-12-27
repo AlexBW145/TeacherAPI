@@ -5,7 +5,7 @@ using System.Reflection;
 using TeacherAPI;
 using UnityEngine;
 
-namespace NullTeacher
+namespace TeacherExtension.NullTeacher
 {
     public class NullTeacher : Teacher
     {
@@ -39,7 +39,6 @@ namespace NullTeacher
         {
             base.Initialize();
             caughtOffset = Vector3.zero;
-            ReplacementMusic = "mute";
 
             genericPhrases.Add(NullPhrase.Bored);
             genericPhrases.Add(NullPhrase.Scary);

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Reflection;
 using UnityEngine;
 
-namespace NullTeacher.Patches
+namespace TeacherExtension.NullTeacher.Patches
 {
     [HarmonyPatch(typeof(CoreGameManager), nameof(CoreGameManager.EndGame))]
     internal class EndSequencePatch

@@ -169,9 +169,9 @@ namespace TeacherAPI.patches
             [HarmonyPatch(typeof(MainGameManager), "CreateHappyBaldi")]
             [HarmonyPatch(typeof(EndlessGameManager), "CreateHappyBaldi")]
             [HarmonyPostfix]
-            internal static void InGame(object __instance)
+            internal static void InGame(BaseGameManager __instance)
             {
-                ReplaceHappyBaldi(__instance as BaseGameManager);
+                ReplaceHappyBaldi(__instance);
             }
 
             [HarmonyPatch(typeof(MainGameManager), nameof(MainGameManager.BeginPlay))]

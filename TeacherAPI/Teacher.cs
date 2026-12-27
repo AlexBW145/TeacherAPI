@@ -344,7 +344,28 @@ namespace TeacherAPI
         /// If set to <see cref="SoundObject"/>, then that audio clip will play.
         /// Leave null for schoolhouse music to play.
         /// </summary>
-        public object ReplacementMusic;
+        public object ReplacementMusic
+        {
+            get
+            {
+                if (musMidi != null)
+                    return musMidi;
+                else if (musSoundObj != null)
+                    return musSoundObj;
+                return null;
+            }
+            set
+            {
+                musSoundObj = null;
+                musMidi = null;
+                if (value is string)
+                    musMidi = value as string;
+                else if (value is SoundObject)
+                    musSoundObj = value as SoundObject;
+            }
+        }
+        [SerializeField] private SoundObject musSoundObj;
+        [SerializeField] private string musMidi;
 
         [Obsolete("Please use `Teacher.ReplacementMusic` instead.", true)]
         public void ReplaceMusic(SoundObject snd)

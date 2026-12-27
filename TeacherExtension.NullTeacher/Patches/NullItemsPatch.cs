@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using TeacherAPI;
 
-namespace NullTeacher.Patches
+namespace TeacherExtension.NullTeacher.Patches
 {
     [HarmonyPatch(typeof(ITM_PrincipalWhistle), nameof(ITM_PrincipalWhistle.Use))]
     internal class WhistlePatch

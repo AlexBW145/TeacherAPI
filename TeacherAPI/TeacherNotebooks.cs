@@ -79,7 +79,7 @@ namespace TeacherAPI
                 ? teacherMan.MainTeacherPrefab.GetTeacherNotebookWeight()
                 : WeightedTeacherNotebook.GetRandom(teacherPool.ToArray(), teacherMan.controlledRng);
             character = randomTeacher.selection.Character;
-            sprites = randomTeacher.sprites.ToArray();
+            sprites = randomTeacher.sprites?.ToArray();
 
             var notebook = GetComponent<Notebook>();
             if (sprites != null)
@@ -101,7 +101,7 @@ namespace TeacherAPI
         }
         internal void SetNotebookTexture()
         {
-            if (sprites != null)
+            if (sprites != null && spriteAnimator != null)
             {
                 var index = teacherMan.controlledRng.Next(sprites.Length);
                 SpriteRenderer sprite = _spriteRenderer.GetValue(GetComponent<Notebook>()) as SpriteRenderer;

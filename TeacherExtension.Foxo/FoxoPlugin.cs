@@ -14,7 +14,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using TeacherAPI;
-using TeacherExtension.Foxo;
 using TeacherExtension.Foxo.Items;
 using UnityCipher;
 using UnityEngine;
@@ -67,7 +66,7 @@ public class FoxoPlugin : BaseUnityPlugin
             .AddTrigger()
             .DisableNavigationPrecision()
             .SetWanderEnterRooms()
-            .SetMetaTags(new string[] { "lethal", "teacher", "faculty" })
+            .SetMetaTags(["lethal", "teacher", "faculty"])
             .Build();
         newFoxo.Navigator.accel = 0f;
         newFoxo.audMan = newFoxo.GetComponent<AudioManager>();

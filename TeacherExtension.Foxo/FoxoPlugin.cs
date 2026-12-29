@@ -29,7 +29,7 @@ public class FoxoPlugin : BaseUnityPlugin
     public static FoxoPlugin Instance { get; private set; }
     public Foxo foxo { get; private set; }
     //public Foxo darkFoxo { get; private set; }
-    public FoxoSave deathCounter = new FoxoSave();
+    public readonly FoxoSave deathCounter = new FoxoSave();
     internal static PassableObstacle waterbucketofwaterPassable;
 
     internal void Awake()
